@@ -1,0 +1,2 @@
+﻿compound,replicate,control_analyte,A_analyte,B_analyte,C_analyte,control_IS,A_IS,B_IS,C_IS,expected_A_removal_percent,expected_B_status,expected_C_removal_percent
+Demo,1,4.58,0.33,0,4.08,3,3,3,3,92.79,not quantified,10.92

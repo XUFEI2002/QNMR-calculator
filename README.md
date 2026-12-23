@@ -1,39 +1,34 @@
-# qNMR Removal Efficiency Calculator · V1.1
+# qNMR Calculator
 
-定量核磁共振杂质去除率计算工具 / Quantitative NMR removal efficiency calculator.
+A browser-based tool for internal-standard-normalized relative ¹H NMR analysis of impurity removal.
 
-## 使用 / Use
+**Online:** https://xufei2002.github.io/QNMR-calculator/
 
-双击 index.html，使用现代浏览器（Chrome、Edge、Firefox 等）打开。不需要安装或联网。所有运算在浏览器端完成，实验记录保存在当前网页会话，刷新或关闭前请导出 CSV。
+## Usage / 使用方法
 
-1. 输入样品名称、统计分组及平行编号；同一组仅应包含同一化合物和同一处理条件下独立的平行实验。
-2. 输入萃取前后待测峰和内标峰积分。使用相同归属、相同质子数的待测峰及内标峰；不同谱图的归一化尺度可以不同。
-3. 如内标物质的量或取样比例不同，展开高级修正。K = 萃取后/前内标物质的量；F = 前/后取样比例。
-4. 点击加入实验记录；导出原始记录及分组统计 CSV。
-5. ND 或低于 LOQ 时勾选对应选项，不将其视为精确 100% 去除；手动输入零积分的记录也不参与统计。
+1. Open the online page or open `index.html` locally in a browser.
+2. Select normalized integrals (identical internal standard integral across spectra) or raw integrals (enter analyte and internal standard integrals separately).
+3. Enter the control and Method A/B/C integrals for each compound and replicate.
+4. Review residual and removal percentages, replicate statistics and chart; export CSV as needed.
 
-## 公式 / Equation
+## Calculation / 计算公式
 
-Residual (%) = 100 × (I_x,after / I_s,after) / (I_x,before / I_s,before) × K × F.
-Removal (%) = 100 − Residual (%).
+Q = analyte integral / internal standard integral.
 
-前后等量内标且相同取样比例时，K = F = 1。该程序报告表观去除率；萃取后加入内标不能校正前处理损失。实验方法学（峰归属、弛豫延迟、信噪比、LOQ 等）仍需独立验证。
+Residual (%) = 100 × Q_treated / Q_control.
 
-分组统计：均值、样本 SD（n−1）以及 RSD = SD / mean × 100%（仅在均值为正且 n≥2 时计算）。记录不会自动去重。
+Removal (%) = 100 × (1 − Q_treated / Q_control).
 
-## 软件发布 / Publishing
+For spectra already normalized to the same internal standard integral, use analyte integrals directly. Equal initial sample loading, equal internal standard amounts and comparable acquisition and integration conditions are required. Use the same analyte signal across samples. No exact concentration or molecular weight is required.
 
-- 临时或长期共享：将 index.html 直接发送给他人，接收者在浏览器打开。
-- 公网：登录 Netlify，访问 https://app.netlify.com/drop ，上传包含 index.html 的文件夹或 ZIP；在自己的账户中保留部署并核对公开 URL。
-- GitHub Pages：创建仓库，将 index.html 及此 README 放到 main 分支根目录，Settings → Pages → Deploy from a branch → main / root。文档：https://docs.github.com/en/pages/quickstart
-- 学术归档：在 Zenodo（https://zenodo.org/）上传经审核的发布版本，选择 Software，填写真实作者、单位、版本、授权许可及正式发布日期，发布后取得 DOI。文档：https://help.zenodo.org/docs/get-started/quickstart/
+ND and zero integrals are not treated as 100% removal. Negative removal is retained. Sample SD is calculated for quantifiable replicates only; missing or ND results are excluded and counts are displayed. This tool does not establish detection limits or correct for sample preparation losses.
 
-本程序尚未公开部署或注册 DOI。正式发布前，请确认示例数据（二苄胺 23.29、3.21；内标均 3.00）是否可公开，按课题组要求确定作者及软件授权许可。未预先代填作者、单位或许可证。
+## Example / 示例
 
-## 论文引用模板（发布后填写）
+Normalized analyte integrals: control 4.58, A 0.33, B 0, C 4.08. Expected removal: A 92.79%, B not quantified, C 10.92%. These are demonstration values, not experimental results.
 
-作者. qNMR Removal Efficiency Calculator: Version 1.1 [CP/OL]. 发布年份. DOI: 实际DOI.
+## Citation / 引用
 
-## 定量原理参考
+qNMR Calculator, version 2.0.0 (proposed release). https://github.com/XUFEI2002/QNMR-calculator
 
-Malz F, Jancke H. Validation of quantitative NMR. Journal of Pharmaceutical and Biomedical Analysis, 2005, 38(5): 813–823. https://doi.org/10.1016/j.jpba.2005.01.043
+Author attribution and software license should be confirmed before formal publication. No DOI has been assigned in this package.
